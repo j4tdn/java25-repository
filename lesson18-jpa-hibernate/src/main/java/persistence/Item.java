@@ -1,6 +1,7 @@
 package persistence;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Objects;
 
 import enumeration.Color;
@@ -12,6 +13,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -38,6 +40,9 @@ public class Item {
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "C01_ITEM_GROUP_ID", referencedColumnName = "C02_ITEM_GROUP_ID")
 	private ItemGroup group;
+	
+	@OneToMany(mappedBy = "item")
+	private List<ItemDetail> details;
 	
 	/**
 	 * Required JPA constructor
@@ -105,6 +110,14 @@ public class Item {
 		this.group = group;
 	}
 	
+	public List<ItemDetail> getDetails() {
+		return details;
+	}
+
+	public void setDetails(List<ItemDetail> details) {
+		this.details = details;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {

@@ -6,8 +6,11 @@ import service.ItemServiceImpl;
 import static utils.PrintUtils.generate;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import persistence.Item;
+import persistence.ItemDetail;
+import persistence.Size;
 
 public class Ex03ItemView {
 
@@ -25,7 +28,19 @@ public class Ex03ItemView {
 		);
 		
 		Item item1 = items.get(1);
-		System.out.println("ItemGroup ==> " + item1.getGroup());
+		
+		System.out.println("4.1 ItemGroup ==> " + item1.getGroup());
+		
+		List<Size> itemSizes = item1.getDetails()
+			.stream()
+			.map(ItemDetail::getSize)
+			.collect(Collectors.toList());
+		
+		generate(
+			"4.2 Danh sách các kích cỡ của mặt hàng", 
+			itemSizes
+		);
+		
 	}
 
 }

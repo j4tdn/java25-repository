@@ -28,7 +28,10 @@
 		<!-- Entity Mapping -->
 		<mapping class="persistence.ItemGroup"/>
 		<mapping class="persistence.Item"/>
-		
+		<mapping class="persistence.Size"/>
+		<mapping class="persistence.ItemDetail"/>
+		<mapping class="persistence.Order"/>
+		<mapping class="persistence.OrderDetail"/>
 	</session-factory>
 
 </hibernate-configuration>
