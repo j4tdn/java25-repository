@@ -24,9 +24,13 @@ public class Item {
 		this.material = material;
 		this.color = color;
 	}
-
+	
 	public Item(Long id, String name, BigDecimal buyPrice, String material, Color color, ItemGroup group) {
-		this(id, name, buyPrice, material, color);
+		this.id = id;
+		this.name = name;
+		this.buyPrice = buyPrice;
+		this.material = material;
+		this.color = color;
 		this.group = group;
 	}
 
@@ -69,11 +73,11 @@ public class Item {
 	public void setColor(Color color) {
 		this.color = color;
 	}
-
+	
 	public ItemGroup getGroup() {
 		return group;
 	}
-
+	
 	public void setGroup(ItemGroup group) {
 		this.group = group;
 	}
@@ -83,10 +87,9 @@ public class Item {
 		if (this == o) {
 			return true;
 		}
-		if (!(o instanceof Item)) {
+		if (!(o instanceof Item that)) {
 			return false;
 		}
-		Item that = (Item) o;
 		return Objects.equals(getId(), that.getId());
 	}
 	
@@ -97,7 +100,7 @@ public class Item {
 
 	@Override
 	public String toString() {
-		return "Item [id=" + id + ", name=" + name + ", buyPrice=" + buyPrice + ", material=" + material
-				+ ", color=" + color + ", group=" + group + "]";
+		return "Item [id=" + id + ", name=" + name + ", buyPrice=" + buyPrice + ", material=" + material + ", color="
+				+ color + ", group=" + group + "]";
 	}
 }

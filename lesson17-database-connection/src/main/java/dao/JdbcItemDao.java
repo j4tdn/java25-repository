@@ -1,112 +1,95 @@
 package dao;
 
-import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
+import java.time.LocalDate;
 import java.util.List;
 
-import connection.DbConnection;
 import enumeration.Color;
+import enumeration.Status;
 import persistence.Item;
 import persistence.ItemGroup;
 import utils.SqlUtils;
 
-public class JdbcItemDao implements ItemDao {
-
+public class JdbcItemDao extends GenericDao implements ItemDao {
+	
 	private static final String Q_GET_ITEMS = ""
-			+ "SELECT t01.*, t02.*\n"
+			+ "SELECT *\n"
 			+ "  FROM t01_item t01\n"
 			+ "  JOIN t02_item_group t02\n"
-			+ "    ON t01.C01_ITEM_GROUP_ID = t02.C02_ITEM_GROUP_ID";
-
-	private static final String Q_GET_BY_ITEM_GROUP_NAME_AND_NOT_SOLD_DATE = ""
-			+ "SELECT DISTINCT t01.*\n"
-			+ "  FROM t01_item t01\n"
-			+ "  JOIN t02_item_group t02\n"
-			+ "    ON t02.C02_ITEM_GROUP_ID = t01.C01_ITEM_GROUP_ID\n"
-			+ " WHERE t02.C02_ITEM_GROUP_NAME = ?\n"
+			+ "    ON t02.C02_ITEM_GROUP_ID = t01.C01_ITEM_GROUP_ID";
+	
+	private static final String Q_GET_ITEMS_BY_GROUP_AND_NOT_SELL_IN_GIVEN_DATE = ""
+			+ "SELECT t1.*\n"
+			+ "  FROM T01_ITEM t1\n"
+			+ "  JOIN T02_ITEM_GROUP t2 ON t1.C01_ITEM_GROUP_ID = t2.C02_ITEM_GROUP_ID\n"
+			+ " WHERE t2.C02_ITEM_GROUP_NAME = ?\n"
 			+ "   AND NOT EXISTS (\n"
 			+ "       SELECT 1\n"
-			+ "         FROM t14_item_detail t14\n"
-			+ "         JOIN t16_order_detail t16\n"
-			+ "           ON t16.C16_ITEM_DETAIL_ID = t14.C14_ITEM_DETAIL_ID\n"
-			+ "         JOIN t06_order t06\n"
-			+ "           ON t06.C06_ORDER_ID = t16.C16_ORDER_ID\n"
-			+ "        WHERE t14.C14_ITEM_ID = t01.C01_ITEM_ID\n"
-			+ "          AND DATE(t06.C06_ORDER_DATE) = ?\n"
+			+ "       FROM T14_ITEM_DETAIL t14\n"
+			+ "       INNER JOIN T16_ORDER_DETAIL t16 ON t14.C14_ITEM_DETAIL_ID = t16.C16_ITEM_DETAIL_ID\n"
+			+ "       INNER JOIN T06_ORDER t6 ON t16.C16_ORDER_ID = t6.C06_ORDER_ID\n"
+			+ "       WHERE DATE(t6.C06_ORDER_DATE) = ?\n"
+			+ "         AND t14.C14_ITEM_ID = t1.C01_ITEM_ID\n"
 			+ "   )";
-
-	private final Connection conn;
-
-	public JdbcItemDao() {
-		conn = DbConnection.getConnection();
-	}
-
+	
 	@Override
 	public List<Item> getItems() {
-		List<Item> result = new ArrayList<>();
-		PreparedStatement pst = null;
-		ResultSet rs = null;
-
-		try {
-			pst = conn.prepareStatement(Q_GET_ITEMS);
-			rs = pst.executeQuery();
-			while (rs.next()) {
-				ItemGroup group = new ItemGroup(
-					rs.getLong("C02_ITEM_GROUP_ID"),
-					rs.getString("C02_ITEM_GROUP_NAME"),
-					enumeration.Status.getName(rs.getInt("C02_STATUS"))
-				);
-
-				result.add(new Item(
-					rs.getLong("C01_ITEM_ID"),
-					rs.getString("C01_ITEM_NAME"),
-					rs.getBigDecimal("C01_BUY_PRICE"),
-					rs.getString("C01_MATERIAL"),
-					Color.getName(rs.getString("C01_COLOR")),
-					group
-				));
-			}
-		} catch (SQLException e) {
-			e.printStackTrace();
-		} finally {
-			SqlUtils.close(rs, pst);
-		}
-
-		return result;
+		return getList(Q_GET_ITEMS, JdbcItemDao::itemIncludeGroupTransformer);
 	}
-
+	
 	@Override
-	public List<Item> getByItemGroupNameAndNotSoldDate(String itemGroupName, Date saleDate) {
-		List<Item> result = new ArrayList<>();
-		PreparedStatement pst = null;
-		ResultSet rs = null;
-
+	public List<Item> getItemsByGroupAndSalesDate(String groupName, LocalDate salesDate) {
+		return getList(
+			Q_GET_ITEMS_BY_GROUP_AND_NOT_SELL_IN_GIVEN_DATE, pst -> {
+				try {
+					pst.setString(1, groupName);
+					pst.setDate(2, SqlUtils.toDate(salesDate));
+				} catch (SQLException e) {
+					e.printStackTrace();
+				}
+			},
+			JdbcItemDao::itemTransformer
+		);
+	}
+	
+	public static Item itemTransformer(ResultSet rs) {
+		Item item = null;
 		try {
-			pst = conn.prepareStatement(Q_GET_BY_ITEM_GROUP_NAME_AND_NOT_SOLD_DATE);
-			pst.setString(1, itemGroupName);
-			pst.setDate(2, saleDate);
-			rs = pst.executeQuery();
-
-			while (rs.next()) {
-				result.add(new Item(
-					rs.getLong("C01_ITEM_ID"),
-					rs.getString("C01_ITEM_NAME"),
-					rs.getBigDecimal("C01_BUY_PRICE"),
-					rs.getString("C01_MATERIAL"),
-					Color.getName(rs.getString("C01_COLOR"))
-				));
-			}
+			item = new Item(
+				rs.getLong("C01_ITEM_ID"),
+				rs.getString("C01_ITEM_NAME"),
+				rs.getBigDecimal("C01_BUY_PRICE"),
+				rs.getString("C01_MATERIAL"),
+				Color.getName(rs.getString("C01_COLOR"))
+			);
 		} catch (SQLException e) {
 			e.printStackTrace();
-		} finally {
-			SqlUtils.close(rs, pst);
 		}
-
-		return result;
+		return item;
 	}
-
+	
+	public static Item itemIncludeGroupTransformer(ResultSet rs) {
+		Item item = null;
+		try {
+			ItemGroup group = new ItemGroup(
+					rs.getLong("C02_ITEM_GROUP_ID"), 
+					rs.getString("C02_ITEM_GROUP_NAME"),
+					Status.getName(rs.getInt("C02_STATUS"))
+				);
+				
+			item = new Item(
+				rs.getLong("C01_ITEM_ID"),
+				rs.getString("C01_ITEM_NAME"),
+				rs.getBigDecimal("C01_BUY_PRICE"),
+				rs.getString("C01_MATERIAL"),
+				Color.getName(rs.getString("C01_COLOR")),
+				group
+			);
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return item;
+	}
+	
 }

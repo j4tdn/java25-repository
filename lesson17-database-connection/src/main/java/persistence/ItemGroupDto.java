@@ -3,11 +3,11 @@ package persistence;
 import java.util.Objects;
 
 public class ItemGroupDto {
-
+	
 	private Long id;
 	private String name;
 	private Integer amountOfItems;
-
+	
 	public ItemGroupDto() {
 	}
 
@@ -40,27 +40,25 @@ public class ItemGroupDto {
 	public void setAmountOfItems(Integer amountOfItems) {
 		this.amountOfItems = amountOfItems;
 	}
-
+	
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
 			return true;
 		}
-		if (!(o instanceof ItemGroupDto)) {
+		if (!(o instanceof ItemGroupDto that)) {
 			return false;
 		}
-		ItemGroupDto that = (ItemGroupDto) o;
-		return Objects.equals(id, that.id);
+		return Objects.equals(getId(), that.getId());
 	}
-
+	
 	@Override
 	public int hashCode() {
-		return Objects.hash(id);
+		return Objects.hash(getId());
 	}
 
 	@Override
 	public String toString() {
-		return "ItemGroupDto [id=" + id + ", name=" + name
-				+ ", amountOfItems=" + amountOfItems + "]";
+		return "ItemGroupDto [id=" + id + ", name=" + name + ", amountOfItems=" + amountOfItems + "]";
 	}
 }

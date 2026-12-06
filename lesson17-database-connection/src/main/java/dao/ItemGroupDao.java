@@ -13,7 +13,7 @@ public interface ItemGroupDao {
 	 * @return {@code list of ItemGroup}
 	 */
 	List<ItemGroup> getAll();
-	
+
 	/**
 	 * Find all item groups included items
 	 * 
@@ -22,13 +22,20 @@ public interface ItemGroupDao {
 	List<ItemGroup> getItemGroups();
 
 	/**
+	 * Count amount of items per group
+	 * 
+	 * @return {@code list of ItemGroupDto}
+	 */
+	List<ItemGroupDto> countItemsPerGroup();
+
+	/**
 	 * Find item group by id
 	 * 
 	 * @param id the given id
 	 * @return {@code ItemGroup}
 	 */
-	ItemGroup get(int id);
-	
+	ItemGroup get(long id);
+
 	/**
 	 * Find item group by name
 	 * 
@@ -37,30 +44,25 @@ public interface ItemGroupDao {
 	 */
 	ItemGroup get(String name);
 
-	List<ItemGroupDto> countItemsPerGroup(int amount);
-
 	/**
-	 * Insert a new item group.
-	 *
-	 * @param itemGroup item group to insert
-	 * @return the inserted item group with its generated id
+	 * Save a new group
+	 * 
+	 * @param group the given group
 	 */
-	ItemGroup insert(ItemGroup itemGroup);
-
+	void save(ItemGroup group);
+	
 	/**
-	 * Update an existing item group by id.
-	 *
-	 * @param itemGroup item group to update
-	 * @return the updated item group, or {@code null} when no id was found
+	 * Save the new groups
+	 * 
+	 * @param the given groups
 	 */
-	ItemGroup update(ItemGroup itemGroup);
-
+	void save(List<ItemGroup> groups);
+	
 	/**
-	 * Insert when the id is null, otherwise update by id.
-	 *
-	 * @param itemGroup item group to save
-	 * @return the saved item group
+	 * Update an available group
+	 * 
+	 * @param group the given group
 	 */
-	ItemGroup save(ItemGroup itemGroup);
+	void update(ItemGroup group);
 
 }

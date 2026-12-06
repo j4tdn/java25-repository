@@ -9,104 +9,106 @@ public class Customer {
 	private String email;
 	private String phone;
 	private String address;
-	private String passwordHash;
+	private String password;
 	private String socialMedia;
-	private String socialMediaToken;
+	private String token;
 
-	public Customer() {
-	}
-
-	public Customer(Long id, String name, String email, String passwordHash) {
-		this.id = id;
-		this.name = name;
-		this.email = email;
-		this.passwordHash = passwordHash;
+	public static Customer newInstance() {
+		return new Customer();
 	}
 
 	public Long getId() {
 		return id;
 	}
 
-	public void setId(Long id) {
+	public Customer withId(Long id) {
 		this.id = id;
+		return this;
 	}
 
 	public String getName() {
 		return name;
 	}
 
-	public void setName(String name) {
+	public Customer withName(String name) {
 		this.name = name;
+		return this;
 	}
 
 	public String getEmail() {
 		return email;
 	}
 
-	public void setEmail(String email) {
+	public Customer withEmail(String email) {
 		this.email = email;
+		return this;
 	}
 
 	public String getPhone() {
 		return phone;
 	}
 
-	public void setPhone(String phone) {
+	public Customer withPhone(String phone) {
 		this.phone = phone;
+		return this;
 	}
 
 	public String getAddress() {
 		return address;
 	}
 
-	public void setAddress(String address) {
+	public Customer withAddress(String address) {
 		this.address = address;
+		return this;
 	}
 
-	public String getPasswordHash() {
-		return passwordHash;
+	public String getPassword() {
+		return password;
 	}
 
-	public void setPasswordHash(String passwordHash) {
-		this.passwordHash = passwordHash;
+	public Customer withPassword(String password) {
+		this.password = password;
+		return this;
 	}
 
 	public String getSocialMedia() {
 		return socialMedia;
 	}
 
-	public void setSocialMedia(String socialMedia) {
+	public Customer withSocialMedia(String socialMedia) {
 		this.socialMedia = socialMedia;
+		return this;
 	}
 
-	public String getSocialMediaToken() {
-		return socialMediaToken;
+	public String getToken() {
+		return token;
 	}
 
-	public void setSocialMediaToken(String socialMediaToken) {
-		this.socialMediaToken = socialMediaToken;
+	public Customer withToken(String token) {
+		this.token = token;
+		return this;
 	}
-
+	
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
 			return true;
 		}
-		if (!(o instanceof Customer)) {
+		if (!(o instanceof Customer that)) {
 			return false;
 		}
-		Customer customer = (Customer) o;
-		return Objects.equals(id, customer.id);
+		return Objects.equals(getId(), that.getId());
 	}
-
+	
 	@Override
 	public int hashCode() {
-		return Objects.hash(id);
+		return Objects.hash(getId());
 	}
 
 	@Override
 	public String toString() {
-		return "Customer [id=" + id + ", name=" + name + ", email=" + email
-				+ ", phone=" + phone + ", address=" + address + "]";
+		return "Customer [id=" + id + ", name=" + name + ", email=" + email + ", phone=" + phone + ", address="
+				+ address + ", socialMedia=" + socialMedia + "]";
 	}
+
 }

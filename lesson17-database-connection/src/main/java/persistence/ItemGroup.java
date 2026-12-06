@@ -15,7 +15,12 @@ public class ItemGroup {
 	
 	public ItemGroup() {
 	}
-
+	
+	public ItemGroup(String name, Status status) {
+		this.name = name;
+		this.status = status;
+	}
+	
 	public ItemGroup(Long id, String name, Status status) {
 		this.id = id;
 		this.name = name;
@@ -66,10 +71,9 @@ public class ItemGroup {
 		if (this == o) {
 			return true;
 		}
-		if (!(o instanceof ItemGroup)) {
+		if (!(o instanceof ItemGroup that)) {
 			return false;
 		}
-		ItemGroup that = (ItemGroup) o;
 		return Objects.equals(getId(), that.getId());
 	}
 	
