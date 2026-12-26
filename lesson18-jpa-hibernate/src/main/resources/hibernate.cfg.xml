@@ -32,6 +32,8 @@
 		<mapping class="persistence.ItemDetail"/>
 		<mapping class="persistence.Order"/>
 		<mapping class="persistence.OrderDetail"/>
+		<mapping class="persistence.Post"/>
+		<mapping class="persistence.Tag"/>
 	</session-factory>
 
 </hibernate-configuration>
