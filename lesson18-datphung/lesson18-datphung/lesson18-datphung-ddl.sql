@@ -1,0 +1,38 @@
+alter table T01_ITEM
+    add COLUMN C01_IMAGE_01 VARCHAR(255)  not null default 'default.png',
+    add COLUMN C01_IMAGE_02 VARCHAR(255) not null default 'default.png',
+    ADD COLUMN C01_LAST_UPDATED_AT DATETIME NOT NULL default current_timestamp;
+
+
+ALTER TABLE T09_EMPLOYEE
+    ADD COLUMN C09_SALARY double NOT NULL default 0,
+    ADD COLUMN C09_MANAGER_ID BIGINT REFERENCES java25_shopping.T09_EMPLOYEE(C09_EMPLOYEE_ID);
+
+UPDATE java25_shopping.T09_EMPLOYEE t
+SET t.C09_EMPLOYEE_NAME = 'Max',
+    t.C09_SALARY        = 90
+WHERE t.C09_EMPLOYEE_ID = 4;
+
+UPDATE java25_shopping.T09_EMPLOYEE t
+SET t.C09_EMPLOYEE_NAME = 'Sam',
+    t.C09_SALARY        = 60
+WHERE t.C09_EMPLOYEE_ID = 3;
+
+UPDATE java25_shopping.T09_EMPLOYEE t
+SET t.C09_EMPLOYEE_NAME = 'Joe',
+    t.C09_SALARY        = 70,
+    t.C09_MANAGER_ID    = 3
+WHERE t.C09_EMPLOYEE_ID = 1;
+
+UPDATE java25_shopping.T09_EMPLOYEE t
+SET t.C09_EMPLOYEE_NAME = 'Harry',
+    t.C09_SALARY        = 80,
+    t.C09_MANAGER_ID    = 4
+WHERE t.C09_EMPLOYEE_ID = 2;
+
+UPDATE java25_shopping.T09_EMPLOYEE t
+SET t.C09_SALARY     = 50,
+    t.C09_MANAGER_ID = 3
+WHERE t.C09_EMPLOYEE_ID = 5;
+
+
