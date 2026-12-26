@@ -1,0 +1,71 @@
+package persistence;
+
+import java.util.List;
+
+import converter.StatusConverter;
+import enumeration.Status;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "t02_item_group")
+public class ItemGroup {
+
+    @Id
+    @Column(name = "C02_ITEM_GROUP_ID")
+    private Long id;
+
+    @Column(name = "C02_ITEM_GROUP_NAME", nullable = false)
+    private String name;
+
+    @Column(name = "C02_STATUS", nullable = false)
+    @Convert(converter = StatusConverter.class)
+    private Status status;
+
+    @OneToMany(mappedBy = "group")
+    private List<Item> items;
+
+    public ItemGroup() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
+    public void setItems(List<Item> items) {
+        this.items = items;
+    }
+
+    @Override
+    public String toString() {
+        return "ItemGroup [id=" + id + ", name=" + name + ", status=" + status + "]";
+    }
+}
