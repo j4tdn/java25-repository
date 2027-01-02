@@ -1,6 +1,6 @@
 package service;
 
-import persistence.Order;
+import persistence.entity.Order;
 
 public interface OrderSerivce {
 	

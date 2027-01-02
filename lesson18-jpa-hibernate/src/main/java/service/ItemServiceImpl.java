@@ -4,7 +4,7 @@ import java.util.List;
 
 import dao.HibernateItemDao;
 import dao.ItemDao;
-import persistence.Item;
+import persistence.entity.Item;
 
 public class ItemServiceImpl implements ItemService {
 	

@@ -2,7 +2,7 @@ package view;
 
 import static utils.PrintUtils.generate;
 
-import persistence.Order;
+import persistence.entity.Order;
 import service.OrderSerivce;
 import service.OrderServiceImpl;
 

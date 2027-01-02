@@ -1,6 +1,6 @@
 package dao;
 
-import persistence.Order;
+import persistence.entity.Order;
 
 public class HibernateOrderDao extends GenericDao implements OrderDao {
 

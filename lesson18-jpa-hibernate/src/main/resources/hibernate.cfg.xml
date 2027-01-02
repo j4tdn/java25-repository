@@ -26,12 +26,14 @@
 		<property name="hibernate.cache.provider_configuration_file_resource_path">ehcache.xml</property> -->
 	
 		<!-- Entity Mapping -->
-		<mapping class="persistence.ItemGroup"/>
-		<mapping class="persistence.Item"/>
-		<mapping class="persistence.Size"/>
-		<mapping class="persistence.ItemDetail"/>
-		<mapping class="persistence.Order"/>
-		<mapping class="persistence.OrderDetail"/>
+		<mapping class="persistence.entity.ItemGroup"/>
+		<mapping class="persistence.entity.Item"/>
+		<mapping class="persistence.entity.Size"/>
+		<mapping class="persistence.entity.ItemDetail"/>
+		<mapping class="persistence.entity.Order"/>
+		<mapping class="persistence.entity.OrderDetail"/>
+		<mapping class="persistence.entity.Post"/>
+		<mapping class="persistence.entity.Tag"/>
 	</session-factory>
 
 </hibernate-configuration>

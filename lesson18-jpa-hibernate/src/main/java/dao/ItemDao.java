@@ -2,7 +2,7 @@ package dao;
 
 import java.util.List;
 
-import persistence.Item;
+import persistence.entity.Item;
 
 public interface ItemDao {
 

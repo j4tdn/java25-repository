@@ -2,7 +2,7 @@ package service;
 
 import dao.HibernateOrderDao;
 import dao.OrderDao;
-import persistence.Order;
+import persistence.entity.Order;
 
 public class OrderServiceImpl implements OrderSerivce {
 

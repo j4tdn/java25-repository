@@ -1,13 +1,17 @@
-package persistence;
+package persistence.entity;
 
 import java.util.List;
 import java.util.Objects;
+
+import org.hibernate.annotations.Generated;
 
 import converter.StatusConverter;
 import enumeration.Status;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -17,6 +21,7 @@ import jakarta.persistence.Table;
 public class ItemGroup {
 	
 	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "C02_ITEM_GROUP_ID")
 	private Long id;
 
@@ -34,6 +39,21 @@ public class ItemGroup {
 	 * Required JPA constructor
 	 */
 	public ItemGroup() {
+	}
+	
+	/**
+	 * Constructor
+	 */
+	public ItemGroup(Long id) {
+		this.id = id;
+	}
+	
+	/**
+	 * Constructor
+	 */
+	public ItemGroup(String name, Status status) {
+		this.name = name;
+		this.status = status;
 	}
 
 	/**

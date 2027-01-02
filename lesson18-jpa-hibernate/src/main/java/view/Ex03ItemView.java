@@ -8,9 +8,9 @@ import static utils.PrintUtils.generate;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import persistence.Item;
-import persistence.ItemDetail;
-import persistence.Size;
+import persistence.entity.Item;
+import persistence.entity.ItemDetail;
+import persistence.entity.Size;
 
 public class Ex03ItemView {
 
